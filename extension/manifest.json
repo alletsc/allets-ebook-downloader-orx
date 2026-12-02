@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Allets Ebook Downloader",
+  "description": "Downloads Online Learning ebooks (EPUB and PDF), videos, as well as captions. — by Allets",
+  "version": "1.2.0",
+  "author": "Allets",
+  "icons": {
+    "16": "img/16px.png",
+    "48": "img/48px.png",
+    "128": "img/128px.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "img/16px.png",
+      "48": "img/48px.png",
+      "128": "img/128px.png"
+    },
+    "default_popup": "popup/popup.html"
+  },
+  "web_accessible_resources": [
+    { "resources": ["wa.min.js", "*.png", "*.svg"], "matches": ["https://*/*"] }
+  ],
+  "background": {
+    "service_worker": "background.min.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/home/*",
+        "https://*/home2/*",
+        "https://*/course/*",
+        "https://*/videos/*",
+        "https://*/learning-paths/*",
+        "https://*/library/view/*",
+        "https://event.on24.com/eventRegistration/console/*"
+      ],
+      "js": [
+        "api.min.js",
+        "frontend.min.js",
+        "epub.min.js",
+        "pdf.js",
+        "common.min.js",
+        "kaltura_functions.min.js",
+        "contentscript.min.js",
+        "fflate.js"
+      ],
+      "css": ["myonlinelearningdownloader.css", "toast.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["downloads", "storage", "debugger", "offscreen"],
+  "host_permissions": [
+    "https://*/home/*",
+    "https://*/home2/*",
+    "https://*/course/*",
+    "https://*/videos/*",
+    "https://*/learning-paths/*",
+    "https://*/library/view/*",
+    "https://event.on24.com/*"
+  ]
+}
